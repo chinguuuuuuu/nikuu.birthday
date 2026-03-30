@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Nikuuu 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body {
+margin:0;
+text-align:center;
+
+background:linear-gradient(
+135deg,
+#ffd6e0,
+#ffc2d1,
+#ffe5ec
+);
+
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+}
+
+/* Typing Titles */
+
+.typing {
+font-family:'Pacifico',cursive;
+font-size:48px;
+color:#ff4d6d;
+margin-top:40px;
+
+white-space:nowrap;
+overflow:hidden;
+
+border-right:3px solid #ff4d6d;
+
+animation:blink 1s infinite;
+
+margin-left:auto;
+margin-right:auto;
+width:fit-content;
+}
+
+.second {
+font-size:40px;
+color:#ff6f91;
+}
+
+@keyframes blink {
+50% {border-color:transparent;}
+}
+
+/* Main GIF */
+
+.main-gif {
+width:220px;
+margin-top:15px;
+border-radius:18px;
+box-shadow:0 0 18px rgba(255,105,135,0.5);
+}
+
+/* Envelope Section */
+
+.envelope-text {
+font-size:20px;
+color:#ff4d6d;
+margin-top:15px;
+font-weight:bold;
+}
+
+.envelope-wrapper {
+
+position:relative;
+width:220px;
+height:160px;
+margin:20px auto;
+cursor:pointer;
+
+}
+
+.envelope {
+
+position:absolute;
+width:100%;
+height:100%;
+
+background:#ff8fab;
+
+border-radius:8px;
+
+overflow:hidden;
+
+}
+
+/* Flap */
+
+.flap {
+
+position:absolute;
+
+width:0;
+height:0;
+
+border-left:110px solid transparent;
+border-right:110px solid transparent;
+border-top:80px solid #ff4d6d;
+
+top:0;
+
+transform-origin:top;
+
+transition:0.7s;
+
+}
+
+/* Letter */
+
+.letter-paper {
+
+position:absolute;
+
+width:90%;
+height:120px;
+
+background:white;
+
+left:5%;
+bottom:0;
+
+border-radius:6px;
+
+transition:0.8s;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+}
+
+/* Open Animation */
+
+.open .flap {
+
+transform:rotateX(180deg);
+
+}
+
+.open .letter-paper {
+
+transform:translateY(-90px);
+
+}
+
+/* Letter Box */
+
+.letter-box {
+
+display:none;
+
+margin:20px auto;
+
+width:90%;
+max-width:520px;
+
+background:white;
+
+padding:25px;
+
+border-radius:18px;
+
+box-shadow:
+0 0 25px rgba(255,105,135,0.4);
+
+font-family:monospace;
+
+font-size:17px;
+
+color:#6d214f;
+
+line-height:1.6;
+
+text-align:left;
+
+white-space:pre-wrap;
+
+word-wrap:break-word;
+
+overflow-wrap:break-word;
+
+overflow-y:auto;
+
+max-height:420px;
+
+}
+
+#typedLetter {
+
+margin:0;
+
+white-space:pre-wrap;
+
+word-wrap:break-word;
+
+}
+
+/* Game */
+
+#gameArea {
+position:relative;
+width:100%;
+height:300px;
+}
+
+.heart {
+position:absolute;
+font-size:30px;
+cursor:pointer;
+}
+
+#score {
+font-size:20px;
+color:#6d214f;
+}
+
+/* Popup */
+
+#winScreen {
+display:none;
+}
+
+.popup-box {
+
+position:fixed;
+
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+box-shadow:
+0 0 30px rgba(255,105,135,0.4);
+
+}
+
+.close-btn {
+
+position:absolute;
+top:8px;
+right:12px;
+
+cursor:pointer;
+font-size:20px;
+
+}
+
+.kiss-gif {
+width:190px;
+border-radius:15px;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Music -->
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6c6c4d5c1a.mp3?filename=romantic-112191.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Titles -->
+
+<h1 id="title1" class="typing"></h1>
+<h1 id="title2" class="typing second"></h1>
+
+<img 
+src="https://media1.tenor.com/images/dbd5f352c80e3445b801d548ca330a6a/tenor.gif"
+class="main-gif">
+
+<h2>A special day for someone very special 🌸</h2>
+
+<!-- Instruction Text -->
+
+<div class="envelope-text">
+💌 Click the letter to open 💌
+</div>
+
+<!-- Envelope -->
+
+<div class="envelope-wrapper"
+onclick="openEnvelope()">
+
+<div class="envelope">
+
+<div class="flap"></div>
+
+<div class="letter-paper">
+💖
+</div>
+
+</div>
+
+</div>
+
+<!-- Typed Letter -->
+
+<div id="letter"
+class="letter-box">
+
+<pre id="typedLetter"></pre>
+
+</div>
+
+<hr>
+
+<h2>🎮 Catch 10 Hearts ❤️</h2>
+
+<div id="score">
+Hearts: 0 / 10
+</div>
+
+<div id="gameArea"></div>
+
+<!-- Popup -->
+
+<div id="winScreen">
+
+<div class="popup-box">
+
+<span class="close-btn"
+onclick="closePopup()">❌</span>
+
+<h2>
+I love you daddy!! 💖  
+Happy Birthday my baby!! 🎂💋
+</h2>
+
+<img
+class="kiss-gif"
+src="https://media.tenor.com/PW-42OwFbEoAAAAM/cat.gif">
+
+</div>
+
+</div>
+
+<script>
+
+/* Typing Titles */
+
+let text1="Happy Birthday Chingu Minguu 💖";
+let text2="Happy 20th Birthday Nikuuuu 🎂";
+
+let i=0;
+let j=0;
+
+function typeLine1(){
+
+if(i<text1.length){
+
+document.getElementById("title1")
+.innerHTML+=text1.charAt(i);
+
+i++;
+
+setTimeout(typeLine1,80);
+
+}
+
+else{
+
+setTimeout(typeLine2,500);
+
+}
+
+}
+
+function typeLine2(){
+
+if(j<text2.length){
+
+document.getElementById("title2")
+.innerHTML+=text2.charAt(j);
+
+j++;
+
+setTimeout(typeLine2,80);
+
+}
+
+}
+
+/* Page Confetti */
+
+window.onload=function(){
+
+typeLine1();
+
+confetti({
+particleCount:300,
+spread:120,
+origin:{y:0.6}
+});
+
+};
+
+/* Envelope Open */
+
+function openEnvelope(){
+
+document
+.querySelector(".envelope-wrapper")
+.classList.add("open");
+
+/* Delay showing letter */
+
+setTimeout(()=>{
+
+document
+.getElementById("letter")
+.style.display="block";
+
+typeLetter();
+
+},800);
+
+/* Heart Confetti */
+
+confetti({
+
+particleCount:200,
+spread:100,
+colors:['#ff4d6d','#ff8fab','#ffc2d1'],
+shapes:['heart']
+
+});
+
+}
+
+/* Letter Typing */
+
+let message=`Dear Nikuuu,
+
+I love youuu sooo much !!
+
+Happy Birthday to the one and only man who keeps on making me blush and make my heart skip a beat 😘💕
+
+I may be new to your birthdays, but I hope it's the first of many we share. ❤️
+
+Miles apart, but I'm definitely thinking about you 24/7 😊
+
+Sorry for the times I made you sad but I love you soooo much that even the universe is not as big as my love 💕!!!
+
+Once again Happy Birthday to my future husband 💝!
+
+With love,
+your tinguuu 💖`;
+
+function typeLetter(){
+
+let index=0;
+
+let target=
+document.getElementById("typedLetter");
+
+target.innerHTML="";
+
+function typing(){
+
+if(index<message.length){
+
+target.innerHTML+=message.charAt(index);
+
+index++;
+
+setTimeout(typing,35);
+
+}
+
+}
+
+typing();
+
+}
+
+/* GAME */
+
+let score=0;
+let targetScore=10;
+let gameRunning=true;
+
+let heartInterval;
+
+function createHeart(){
+
+if(!gameRunning)return;
+
+let heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=
+Math.random()*90+"%";
+
+heart.style.top=
+Math.random()*80+"%";
+
+heart.onclick=function(){
+
+score++;
+
+document.getElementById("score")
+.innerHTML="Hearts: "+score+" / 10";
+
+heart.remove();
+
+if(score>=targetScore){
+
+winGame();
+
+}
+
+};
+
+document
+.getElementById("gameArea")
+.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},3000);
+
+}
+
+heartInterval=setInterval(createHeart,900);
+
+/* Win */
+
+function winGame(){
+
+gameRunning=false;
+
+clearInterval(heartInterval);
+
+confetti({
+particleCount:400,
+spread:150
+});
+
+document
+.getElementById("winScreen")
+.style.display="block";
+
+}
+
+function closePopup(){
+
+document
+.getElementById("winScreen")
+.style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
